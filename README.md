@@ -31,7 +31,11 @@ Daily trigger ──────────────────────
 
 ## Install (judges & reviewers)
 
-Full step-by-step: [JUDGE-INSTRUCTIONS.md](JUDGE-INSTRUCTIONS.md). Short version:
+**Production installation link (Jira):** https://developer.atlassian.com/console/install/d77dbf47-5d9d-4432-9298-b3a65a1277a2?signature=AYABeHKRS7ZiC8gO1dY7XzeqKYIAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBYVa1ryogM6dM2yq8BFnzfwAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDKh3LHdd%2F02rDfd9vQIBEIA7pP0bw%2BGWk3Ut1yN0hBeBo7iwendyA9HyVovajKd63jT3jwTjRzAas9cVLAU5tpVfMtXyaCvMk%2FyaZBkAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgG7ztgJHaw1ZCzzLZzE1jT6AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAzsHFeElcMVtthPqv4CARCAO4BSXVR7FWwPul2Z5smwMPBKgRR6cvULTj6Qi51Fkabi%2BrQb3AZYoeu9ydaYK9E864%2BZa32oKAplWv9rAgAAAAAMAAAQAAAAAAAAAAAAAAAAACSHiJ6qnzoYyiQIpSRfzf%2F%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADL9hHpvcvtlD3xLDxP2xXNF1C4xWetOkKE1VGo%2FyPCTyDS2gQ6LJivGT%2FRvl0kvNGYpt321jFKtPYfilff1u2K8NXE%3D&product=jira
+
+Live demo site (app installed, project **SG** seeded with issues SG-1..SG-5): https://musestudio-dev.atlassian.net
+
+Full step-by-step: [JUDGE-INSTRUCTIONS.md](JUDGE-INSTRUCTIONS.md). To install from source instead:
 
 ```bash
 npm install
