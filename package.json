@@ -2,13 +2,14 @@
   "dependencies": {
     "@forge/api": "^4.0.0",
     "@forge/bridge": "^4.0.0",
+    "@forge/kvs": "^1.6.5",
     "@forge/react": "^10.0.0",
     "@forge/resolver": "^1.0.0",
     "react": "^18.3.1"
   },
-  "description": "Standup Ghost \u2014 a Rovo agent + MCP tools that draft daily standups from Jira activity and flag stale tickets. Codegeist 2026 entry by Muse Studio.",
+  "description": "Standup Ghost — a Rovo agent + MCP tools that draft daily standups from Jira activity and flag stale tickets. Codegeist 2026 entry by Muse Studio.",
   "devDependencies": {
-    "@forge/cli": "^12.0.0"
+    "@forge/cli": "^16.2.0"
   },
   "engines": {
     "node": ">=22"

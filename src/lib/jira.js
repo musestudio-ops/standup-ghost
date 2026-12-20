@@ -1,5 +1,9 @@
-import api, { route } from "@forge/api";
+import apiPkg, { route } from "@forge/api";
 import { normalizeIssue } from "./standup.js";
+
+// Forge's bundler can hand back the CJS namespace instead of the default
+// export for @forge/api; unwrap defensively so api.asUser always resolves.
+const api = apiPkg?.asUser ? apiPkg : apiPkg.default;
 
 const FIELDS = ["summary", "status", "assignee", "updated", "created", "priority", "duedate", "labels"];
 

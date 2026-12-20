@@ -1,5 +1,5 @@
-import Resolver from "@forge/resolver";
-import { storage } from "@forge/api";
+import { makeResolver } from "@forge/resolver";
+import { kvs } from "@forge/kvs";
 import { fetchIssues, addComment } from "./lib/jira.js";
 import { buildDigest, formatStandup, textToAdf } from "./lib/standup.js";
 
@@ -67,7 +67,7 @@ export async function postStandupDraft(payload) {
 // Scheduled trigger: the ghost works overnight so the morning page is ready.
 export async function dailySnapshot() {
   const digest = await computeDigest({ hoursBack: 24, staleDays: 3 });
-  await storage.set(SNAPSHOT_KEY, {
+  await kvs.set(SNAPSHOT_KEY, {
     savedAt: new Date().toISOString(),
     standupDraft: formatStandup(digest),
     counts: digest.counts,
@@ -77,20 +77,19 @@ export async function dailySnapshot() {
 }
 
 // Global page resolver.
-const resolver = new Resolver();
-resolver.define("getDigest", async (req) => {
-  const hoursBack = clampInt(req.payload?.hoursBack, 24, 1, 24 * 14);
-  const staleDays = clampInt(req.payload?.staleDays, 3, 1, 90);
-  const digest = await computeDigest({ projectKey: req.payload?.projectKey, hoursBack, staleDays });
-  const snapshot = await storage.get(SNAPSHOT_KEY);
-  return {
-    standupDraft: formatStandup(digest),
-    counts: digest.counts,
-    generatedAt: digest.generatedAt,
-    stale: digest.stale,
-    byAssignee: digest.byAssignee,
-    snapshotSavedAt: snapshot?.savedAt || null,
-  };
+export const handler = makeResolver({
+  getDigest: async (req) => {
+    const hoursBack = clampInt(req.payload?.hoursBack, 24, 1, 24 * 14);
+    const staleDays = clampInt(req.payload?.staleDays, 3, 1, 90);
+    const digest = await computeDigest({ projectKey: req.payload?.projectKey, hoursBack, staleDays });
+    const snapshot = await kvs.get(SNAPSHOT_KEY);
+    return {
+      standupDraft: formatStandup(digest),
+      counts: digest.counts,
+      generatedAt: digest.generatedAt,
+      stale: digest.stale,
+      byAssignee: digest.byAssignee,
+      snapshotSavedAt: snapshot?.savedAt || null,
+    };
+  },
 });
-
-export const handler = resolver.getDefinitions();

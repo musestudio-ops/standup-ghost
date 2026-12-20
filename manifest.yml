@@ -2,7 +2,8 @@ modules:
   rovo:agent:
     - key: standup-ghost-agent
       name: Standup Ghost
-      description: Drafts your daily standup from real Jira activity and flags tickets going stale.
+      description: Drafts your daily standup from real Jira activity and flags tickets
+        going stale.
       prompt: |
         You are Standup Ghost, a Rovo agent that writes daily standup drafts from
         live Jira activity so nobody has to reconstruct their day from memory.
@@ -51,7 +52,8 @@ modules:
           title: Project key
           type: string
           required: false
-          description: "Optional Jira project key to scope the digest, e.g. APP. Omit for all projects the user can see."
+          description: "Optional Jira project key to scope the digest, e.g. APP. Omit for
+            all projects the user can see."
         hoursBack:
           title: Hours back
           type: integer
@@ -70,12 +72,14 @@ modules:
           title: Project key
           type: string
           required: false
-          description: "Optional Jira project key to scope the search. Omit for all projects."
+          description: "Optional Jira project key to scope the search. Omit for all
+            projects."
         staleDays:
           title: Stale after days
           type: integer
           required: false
-          description: "Minimum days without an update for an issue to count as stale. Defaults to 3."
+          description: "Minimum days without an update for an issue to count as stale.
+            Defaults to 3."
     - key: post-standup-draft
       name: Post standup draft
       function: postStandupDraft
@@ -98,6 +102,7 @@ modules:
     - key: standup-ghost-page
       title: Standup Ghost
       resource: main
+      render: native
       resolver:
         function: resolver
       layout: basic
@@ -118,7 +123,7 @@ modules:
       handler: index.handler
 resources:
   - key: main
-    path: src/frontend
+    path: src/frontend/index.jsx
 permissions:
   scopes:
     - read:jira-work
@@ -136,4 +141,4 @@ app:
       - standup
       - jira-digest
       - stale-tickets
-  id: ari:cloud:ecosystem::app/00000000-0000-0000-0000-000000000000
+  id: ari:cloud:ecosystem::app/d77dbf47-5d9d-4432-9298-b3a65a1277a2
